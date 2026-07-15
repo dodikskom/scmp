@@ -1,5 +1,5 @@
 /* Service Worker SCMP — cache aset agar aplikasi warga & konsol agen bisa dibuka offline */
-const CACHE = 'scmp-v4';
+const CACHE = 'scmp-v5';
 const ASSETS = [
   './',
   './index.html',
