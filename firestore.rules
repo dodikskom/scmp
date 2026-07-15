@@ -1,0 +1,44 @@
+rules_version = '2';
+
+// ============================================================
+// Aturan keamanan Firestore untuk SCMP (mode Kode Ruang)
+// ------------------------------------------------------------
+// CATATAN: SCMP memakai project Firebase yang SAMA dengan
+// "Catatan Keuangan", dan aturan yang sudah terpasang di project
+// itu SUDAH mencakup path yang dipakai SCMP:
+//   rooms/{room}                     → dokumen ruang
+//   rooms/{room}/transactions/{id}   → dipakai SCMP untuk PENGADUAN
+//   rooms/{room}/meta/{docId}        → dipakai SCMP untuk pengumuman/config
+// Jadi TIDAK PERLU mengubah apa pun di Firebase Console —
+// aplikasi langsung jalan.
+//
+// File ini hanya referensi: bila suatu saat Anda membuat project
+// Firebase terpisah khusus SCMP, tempel isi ini di
+// Firebase Console → Firestore Database → Rules → Publish,
+// dan aktifkan Authentication → Sign-in method → Anonymous.
+// ============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /rooms/{room} {
+      allow read, write: if request.auth != null;
+
+      // Pengaduan warga (nama subkoleksi dipertahankan "transactions"
+      // agar kompatibel dengan aturan yang sudah terpasang)
+      match /transactions/{txId} {
+        allow read, write: if request.auth != null;
+      }
+
+      // Pengaturan bersama (pengumuman dari konsol agen, dsb.)
+      match /meta/{docId} {
+        allow read, write: if request.auth != null;
+      }
+    }
+
+    // Tutup akses ke path lain
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

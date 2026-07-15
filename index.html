@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SCMP — Layanan Pengaduan Warga</title>
+  <meta name="description" content="Lapor keluhan layanan publik, pantau statusnya secara real-time." />
+  <meta name="theme-color" content="#12869A" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Onboarding: nama pelapor (sekali saja) -->
+  <div id="onboard" class="overlay" hidden>
+    <div class="onboard-card">
+      <div class="onboard-logo">S</div>
+      <h1>Selamat datang di SCMP</h1>
+      <p>Platform pengaduan layanan publik. Isi nama Anda untuk mulai — laporan tetap bisa dikirim sebagai anonim.</p>
+      <input id="obNama" type="text" placeholder="Nama lengkap" maxlength="40" autocomplete="name" />
+      <input id="obKontak" type="text" placeholder="No. HP / email (opsional)" maxlength="60" />
+      <button id="obMulai" class="btn primary">Mulai Menggunakan</button>
+    </div>
+  </div>
+
+  <div id="appRoot" class="app" hidden>
+    <header id="topbar" class="topbar">
+      <button id="btnBack" class="back" hidden aria-label="Kembali">‹</button>
+      <span id="barTitle">SCMP</span>
+      <span id="syncDot" class="sync-dot" title="Status sinkronisasi"></span>
+    </header>
+
+    <main id="view" class="view"></main>
+
+    <button id="fab" class="fab" aria-label="Asisten chat">💬</button>
+
+    <nav id="tabbar" class="tabbar">
+      <button data-tab="beranda" class="on">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        <span>Beranda</span>
+      </button>
+      <button data-tab="lapor">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Lapor</span>
+      </button>
+      <button data-tab="aduan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+        <span>Aduan</span>
+      </button>
+      <button data-tab="notif" style="position:relative">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg>
+        <span>Notif</span>
+        <i id="notifBadge" class="tab-badge" hidden></i>
+      </button>
+      <button data-tab="profil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        <span>Profil</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

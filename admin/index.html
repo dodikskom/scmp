@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCMP — Konsol Agen</title>
+  <meta name="description" content="Konsol agen SCMP: kelola tiket pengaduan warga secara real-time." />
+  <meta name="theme-color" content="#12233A" />
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body>
+
+  <!-- Login -->
+  <div id="login" class="login-overlay" hidden>
+    <form id="loginForm" class="login-card">
+      <div class="login-logo">S</div>
+      <h1>SCMP Konsol Agen</h1>
+      <p>Masuk untuk mengelola tiket pengaduan warga.</p>
+      <label>PETUGAS</label>
+      <select id="loginUser"></select>
+      <label>KATA SANDI</label>
+      <input id="loginPass" type="password" placeholder="Kata sandi" autocomplete="current-password" />
+      <div id="loginErr" class="login-err" hidden>Kata sandi salah.</div>
+      <button type="submit" class="btn primary">Masuk</button>
+      <p class="login-hint">Demo: sandi = nama pengguna (mis. <b>rina</b>/<b>rina</b>), supervisor: <b>admin</b>/<b>admin</b></p>
+    </form>
+  </div>
+
+  <div id="shell" class="shell" hidden>
+    <aside class="side">
+      <div class="lg">SCMP</div>
+      <div class="sub">Konsol Agen</div>
+      <nav id="nav">
+        <a data-v="inbox" class="on">📥 Inbox <span id="cntInbox" class="cnt"></span></a>
+        <a data-v="mine">🎯 Tiket Saya</a>
+        <a data-v="escalate">⤴️ Eskalasi</a>
+        <a data-v="knowledge">📚 Knowledge</a>
+        <a data-v="analytics">📊 Analitik</a>
+        <a data-v="team">👥 Tim (Supervisor)</a>
+        <a data-v="settings">⚙️ Pengaturan</a>
+      </nav>
+      <div class="agent">
+        <div class="av" id="meAv">?</div>
+        <div><div class="nm" id="meNama">—</div><div class="tr" id="meTier">—</div></div>
+        <button id="btnLogout" title="Keluar">⏻</button>
+      </div>
+    </aside>
+    <main id="main" class="main"></main>
+  </div>
+
+  <!-- Modal eskalasi -->
+  <div id="escModal" class="modal-overlay" hidden>
+    <div class="modal">
+      <h3>Eskalasi Tiket <span id="escId"></span></h3>
+      <label class="mlbl">NAIKKAN KE</label>
+      <div class="tier-pick" id="escTiers"></div>
+      <label class="mlbl">ALASAN</label>
+      <select id="escAlasan">
+        <option>Butuh keahlian teknis</option>
+        <option>Kebijakan / hukum</option>
+        <option>Perbaikan sistemik</option>
+        <option>SLA terlewati</option>
+      </select>
+      <label class="mlbl">CATATAN UNTUK TIER BERIKUT</label>
+      <textarea id="escNote" placeholder="mis. Perlu survei lapangan & estimasi biaya perbaikan."></textarea>
+      <div class="modal-actions">
+        <button class="btn ghost" id="escBatal">Batal</button>
+        <button class="btn amber" id="escOk">Eskalasikan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>
